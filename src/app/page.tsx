@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { buildHealthSnapshot } from "@/lib/health";
 
 const engines = [
@@ -23,6 +24,8 @@ export default function Home() {
           <div><small>SYSTEM</small><strong>{health.status.toUpperCase()}</strong></div>
         </div>
       </header>
+
+      <p><Link href="/operations/index.html" style={{ color: "var(--gold)" }}>受託案件デスクを開く</Link></p>
 
       <section className="grid" aria-label="engineering engines">
         {engines.map(([name, detail], index) => (
